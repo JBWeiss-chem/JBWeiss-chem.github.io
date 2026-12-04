@@ -1,0 +1,7 @@
+{%- comment -%}
+  Formats a CV date: "2024-04" -> "04/2024", "2024" -> "2024", "present" -> "present".
+  Usage: {% include cv/_simple_date.liquid d=some_date %}
+{%- endcomment -%}
+{%- assign _d = include.d | append: '' | strip -%}
+{%- assign _parts = _d | split: '-' -%}
+{%- if _parts.size >= 2 -%}{{ _parts[1] }}/{{ _parts[0] }}{%- else -%}{{ _d }}{%- endif -%}

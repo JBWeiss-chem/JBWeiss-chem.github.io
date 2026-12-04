@@ -1,0 +1,55 @@
+{%- comment -%}
+  Local override (site-owned): plain CV entry list without the date badge / location-icon column.
+  Expects `entries` and include.kind = "experience" | "education".
+{%- endcomment -%}
+<ul class="card-text list-unstyled mb-0 cv-simple">
+  {% for entry in entries %}
+    {% if include.kind == 'education' %}
+      {% capture heading %}{{ entry.degree | default: entry.studyType }}{% if entry.area %} in {{ entry.area }}{% endif %}{% endcapture %}
+      {% assign org = entry.institution %}
+    {% else %}
+      {% assign heading = entry.position %}
+      {% assign org = entry.company | default: entry.name | default: entry.organization %}
+    {% endif %}
+    {% assign start = entry.start_date | default: entry.startDate %}
+    {% assign end = entry.end_date | default: entry.endDate %}
+    {% assign point = entry.date | default: entry.releaseDate %}
+    <li class="cv-simple-entry">
+      <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+        <div class="cv-simple-title">
+          {% if entry.url %}<a href="{{ entry.url }}">{{ heading | strip }}</a>{% else %}{{ heading | strip }}{% endif %}
+        </div>
+        <div class="cv-simple-date text-muted">
+          {%- if start -%}
+            {% include cv/_simple_date.liquid d=start %} – {% if end %}{% include cv/_simple_date.liquid d=end %}{% else %}present{% endif %}
+          {%- elsif point -%}
+            {% include cv/_simple_date.liquid d=point %}
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="cv-simple-org">{{ org }}{% if entry.location %}, {{ entry.location }}{% endif %}</div>
+      {% if entry.summary %}
+        <div class="cv-simple-summary">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</div>
+      {% endif %}
+      {% if entry.courses and entry.courses != '' %}
+        <div class="cv-simple-summary">Courses: {{ entry.courses | join: ', ' }}</div>
+      {% endif %}
+      {% if entry.highlights %}
+        <ul class="cv-simple-highlights">
+          {% for item in entry.highlights %}
+            <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+<style>
+  ul.cv-simple { list-style: none; padding-left: 0; }
+  .cv-simple-entry { list-style: none; padding: 0.6rem 0; border-bottom: 1px solid var(--global-divider-color); }
+  .cv-simple-entry:last-child { border-bottom: none; }
+  .cv-simple-title { font-weight: 600; }
+  .cv-simple-date { font-size: 0.9rem; white-space: nowrap; }
+  .cv-simple-org, .cv-simple-summary { font-weight: 300; }
+  .cv-simple-highlights { font-weight: 300; margin: 0.25rem 0 0; padding-left: 1.2rem; }
+</style>

@@ -1,0 +1,42 @@
+name: Update publications from ORCID
+
+# Weekly: adds new works from the ORCID record to _bibliography/papers.bib
+# (rules in bin/orcid_sync.py), commits them to main and redeploys the site.
+on:
+  schedule:
+    - cron: "0 5 * * 1" # Mondays, 05:00 UTC
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write # commit the updated bibliography
+  actions: write # start the "Deploy site" workflow afterwards
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Fetch new works from ORCID
+        run: python3 bin/orcid_sync.py
+      - name: Commit and redeploy if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- _bibliography/papers.bib; then
+            echo "No new publications."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _bibliography/papers.bib
+          git commit -m "Add new publications from ORCID"
+          git push
+          # Pushes made with the workflow token do not trigger other workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"

@@ -1,0 +1,6 @@
+# Social links shown as icons on the about page and in the navbar.
+# Icons appear in the order listed here.
+# More options: https://github.com/george-gca/jekyll-socials
+scholar_userid: aQonZoIAAAAJ # the "user=" part of your Google Scholar profile URL
+github_username: JBWeiss-chem # your GitHub username
+linkedin_username: jan-benedikt-weiß-1aba37449 # the part after linkedin.com/in/

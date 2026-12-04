@@ -1,0 +1,88 @@
+# Your CV. It is shown on the "cv" page and rendered to a PDF by RenderCV
+# (locally: see README-SITE.md; on GitHub: the "Render a CV" workflow).
+# Format reference: https://docs.rendercv.com/user_guide/yaml_input_structure/
+# Keep to the entry formats used below: each one works both for the website and for RenderCV.
+#   Experience: company/position/...   Education: institution/area/degree/...
+#   any other section: either "- bullet: text" or "- label: X / details: Y" entries
+cv:
+  name: Jan-Benedikt Weiß
+  location: Dortmund, Germany
+  email: jan-benedikt.weiss@tu-dortmund.de
+
+  social_networks:
+    - network: GitHub
+      username: JBWeiss-chem
+    - network: LinkedIn
+      username: jan-benedikt-weiß-1aba37449
+    - network: Google Scholar
+      username: aQonZoIAAAAJ
+
+  sections:
+    Education:
+      - institution: TU Dortmund University
+        location: Dortmund, Germany
+        area: Chemistry
+        degree: PhD.
+        start_date: 2022-09
+        end_date: 2026-11
+        highlights:
+          - "Group of Prof. Dr. Sebastian Henke"
+          - "Thesis: *Organic fluxes modulate structure and function in meltable and glass-forming coordination polymers*"
+
+      - institution: TU Dortmund University
+        location: Dortmund, Germany
+        area: Chemistry
+        degree: MSc.
+        start_date: 2020-10
+        end_date: 2022-08
+        highlights:
+          - "Thesis in inorganic chemistry: *Organic modification of zeolitic imidazolate framework glasses: From defect creation to charge transfer*"
+
+      - institution: TU Dortmund University
+        location: Dortmund, Germany
+        area: Chemistry
+        degree: BSc.
+        start_date: 2017-10
+        end_date: 2020-09
+        highlights:
+          - "Thesis in inorganic chemistry: *Zeolitic imidazolate framework glass composites containing porphyrin crosslinkers*"
+
+    Experience:
+      - company: TU Dortmund University
+        position: Postdoctoral Researcher
+        location: Dortmund, Germany
+        start_date: 2026-11
+          
+      - company: Kyoto University
+        position: Research Stay
+        location: Kyoto, Japan
+        start_date: 2024-04
+        end_date: 2024-09
+        highlights:
+          - "Group of Prof. Dr. Satoshi Horike"
+          - "Research on luminescent Cu(I) coordination polymer glasses"
+
+      - company: University of Oxford
+        position: Research Stay
+        location: Oxford, United Kingdom
+        start_date: 2022-04
+        end_date: 2022-06
+        highlights:
+          - "Group of Prof. Dr. Dr. Andrew L. Goodwin"
+          - "Research on atomistic modeling of zeolitic imidazolate framework glasses"
+
+      - company: TU Dortmund University
+        position: Student Research Assistant
+        location: Dortmund, Germany
+        start_date: 2020-10
+        end_date: 2022-08
+        highlights:
+          - "Research on metal-organic framework glasses, aimed at developing a new class of glassy solid-state electrolytes"
+
+    Prizes and Fellowships:
+      - bullet: "**PhD scholarship:** Kekulé fellowship, Fonds der Chemischen Industrie, 2023–2025"
+      - bullet: "**Presentation award**, Tag der Chemie (TU Dortmund), 2025"
+      - bullet: "**Poster award**, 11th Young Chemists Symposium Ruhr, 2023"
+      - bullet: "**Travel scholarship:** Heinrich-J.-Klein scholarship, Schott AG, 2022"
+      - bullet: "**Best Master of Chemistry degree**, TU Dortmund, 2022"
+

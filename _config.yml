@@ -209,22 +209,14 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
-  - AGENTS.md
   - al-folio-upgrade-report.md
   - bin/
-  - CLAUDE.md
-  - Dockerfile
-  - docker-compose.yml
-  - docker-compose-slim.yml
-  - docs/
   - Gemfile
   - Gemfile.lock
   - LICENSE
-  - package.json
-  - package-lock.json
   - purgecss.config.js
   - README.md
-  - README-SITE.md
+  - requirements.txt
   - gems/
   - migrations/
   - vendor

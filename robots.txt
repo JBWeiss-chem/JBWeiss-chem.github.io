@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://jbweiss-chem.github.io/sitemap.xml

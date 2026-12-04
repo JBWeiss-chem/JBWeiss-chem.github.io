@@ -4,7 +4,9 @@ title: NetsUnhinged
 description: Web app that predicts whether a framework material (MOF, ZIF, zeolite and other nets) is potentially flexible, using a rigid-body and hinge model.
 importance: 2
 github: https://github.com/JBWeiss-chem/netsunhinged
-# img: assets/img/tools/netsunhinged.png   # optional card image (screenshot or logo)
+pypi: https://pypi.org/project/netsunhinged/
+img: assets/img/tools/netsunhinged.webp # animated preview: breathing mode of MIL-53(Ga), recorded from the web app
+redirect: https://jbweiss-chem.github.io/netsunhinged/ # the card opens the web app directly
 ---
 
 **NetsUnhinged** predicts whether a framework material (MOFs, ZIFs, zeolites and other nets) is **potentially flexible** by treating it as a periodic network of rigid bodies joined by hinges and pivots. It implements and generalizes the approach of [Sarkisov _et al._, _J. Am. Chem. Soc._ **2014**, 136, 2228](https://doi.org/10.1021/ja411673b).

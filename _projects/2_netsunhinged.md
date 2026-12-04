@@ -5,7 +5,7 @@ description: Web app that predicts whether a framework material (MOF, ZIF, zeoli
 importance: 2
 github: https://github.com/JBWeiss-chem/netsunhinged
 pypi: https://pypi.org/project/netsunhinged/
-img: assets/img/tools/netsunhinged.webp # animated preview: breathing mode of MIL-53(Ga), recorded from the web app
+img: assets/img/tools/netsunhinged.mp4 # preview video (muted loop), screen recording of the web app
 redirect: https://jbweiss-chem.github.io/netsunhinged/ # the card opens the web app directly
 ---
 

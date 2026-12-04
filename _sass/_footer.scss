@@ -1,0 +1,38 @@
+/*******************************************************************************
+ * Footer styles (site override of al_folio_core's _footer.scss)
+ * Change: the fixed footer uses the page background and the muted text colour
+ * of the current theme instead of a dark/light bar.
+ ******************************************************************************/
+
+footer.fixed-bottom {
+  background-color: var(--global-bg-color);
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.75rem;
+
+  .container {
+    color: var(--global-text-color-light);
+    padding-top: 9px;
+    padding-bottom: 8px;
+    text-align: center;
+  }
+
+  a {
+    color: var(--global-text-color-light);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+}
+
+footer.sticky-bottom {
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 40px;
+  padding-bottom: 40px;
+  font-size: 0.9rem;
+
+  .container {
+    text-align: center;
+  }
+}

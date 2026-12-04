@@ -12,7 +12,8 @@ on:
   workflow_call:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: write # commit the rendered PDF
+  actions: write # start the "Deploy site" workflow afterwards
 jobs:
   rendercv:
     name: RenderCV
@@ -49,10 +50,18 @@ jobs:
         with:
           name: RenderCV Output
           path: assets/rendercv/rendercv_output
-      - name: Push the changes
+      - name: Push the changes and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config --global user.name "${{ github.actor }}"
-          git config --global user.email "${{ github.actor }}@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --staged --quiet; then
+            echo "The CV PDF is already up to date."
+            exit 0
+          fi
           git commit -m "chore: render the latest CV"
           git push
+          # Pushes made with the workflow token do not trigger other workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
